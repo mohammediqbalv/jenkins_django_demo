@@ -2,25 +2,23 @@
 pipeline {
     agent any
 
-    stages {
+    environment {
+        PYTHON = '/Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14'
+    }
 
-        stage('Checkout') {
-            steps {
-                git branch: 'main',
-                    url: 'https://github.com/mohammediqbalv/jenkins_django_demo.git'
-            }
-        }
+    stages {
 
         stage('Check Python') {
             steps {
-                sh 'python3 --version'
+                sh '$PYTHON --version'
             }
         }
 
         stage('Install Dependencies') {
             steps {
                 sh '''
-                    python3 -m venv .venv
+                    $PYTHON -m venv .venv
+                    .venv/bin/python -m pip install --upgrade pip
                     .venv/bin/pip install -r requirements.txt
                 '''
             }
@@ -49,4 +47,3 @@ pipeline {
         }
     }
 }
-
