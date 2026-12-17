@@ -15,5 +15,5 @@ class HomePageTests(TestCase):
 
         self.assertContains(
             response,
-            'Hello! Django is working successfully.'
+            'Hello!jenkins automatic trigger is working.'
         )
